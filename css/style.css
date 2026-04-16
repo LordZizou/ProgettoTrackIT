@@ -1,0 +1,1036 @@
+/*
+ * BinarioLive - Stylesheet Principale
+ *
+ * Design moderno con variabili CSS per tema Chiaro/Scuro.
+ * Mobile-first, completamente responsive.
+ */
+
+/* ==========================================================
+   CSS CUSTOM PROPERTIES (Variabili) - TEMA CHIARO
+   ========================================================== */
+
+:root {
+    /* Colori primari */
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e9ecef;
+    --bg-card: #ffffff;
+
+    /* Testi */
+    --text-primary: #1a1a2e;
+    --text-secondary: #495057;
+    --text-muted: #868e96;
+    --text-inverse: #ffffff;
+
+    /* Accent - Rosso Trenitalia */
+    --accent: #e63946;
+    --accent-hover: #d62839;
+    --accent-light: #fce4e6;
+
+    /* Colori semantici */
+    --success: #2a9d8f;
+    --success-light: #d4f0eb;
+    --warning: #e9c46a;
+    --warning-light: #fdf3d7;
+    --danger: #e63946;
+    --danger-light: #fce4e6;
+    --info: #457b9d;
+    --info-light: #d6eaf5;
+
+    /* Categorie treni */
+    --cat-av: #e63946;
+    --cat-ic: #457b9d;
+    --cat-reg: #2a9d8f;
+    --cat-other: #868e96;
+
+    /* Bordi e ombre */
+    --border: #dee2e6;
+    --border-light: #f1f3f5;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+    /* Raggi bordo */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-full: 50px;
+
+    /* Transizioni */
+    --transition: 0.25s ease;
+
+    /* Font */
+    --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Fira Code', 'Consolas', monospace;
+}
+
+/* ==========================================================
+   TEMA SCURO
+   ========================================================== */
+
+[data-theme="dark"] {
+    --bg-primary: #0f0f1a;
+    --bg-secondary: #1a1a2e;
+    --bg-tertiary: #252542;
+    --bg-card: #1e1e36;
+
+    --text-primary: #e8e8f0;
+    --text-secondary: #b0b0c8;
+    --text-muted: #7a7a96;
+    --text-inverse: #0f0f1a;
+
+    --accent: #ff4d5a;
+    --accent-hover: #ff6b75;
+    --accent-light: #3d1520;
+
+    --success-light: #1a3d36;
+    --warning-light: #3d3520;
+    --danger-light: #3d1520;
+    --info-light: #1a2d3d;
+
+    --border: #2d2d4a;
+    --border-light: #252542;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================
+   RESET & BASE
+   ========================================================== */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color var(--transition), color var(--transition);
+    min-height: 100vh;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+
+.header {
+    background: linear-gradient(135deg, var(--accent) 0%, #c1121f 100%);
+    color: var(--text-inverse);
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .header {
+    background: linear-gradient(135deg, #2d1520 0%, #1a1a2e 100%);
+    border-bottom: 2px solid var(--accent);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+}
+
+.logo-text h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.logo-text .subtitle {
+    font-size: 0.75rem;
+    opacity: 0.85;
+    font-weight: 300;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* ==========================================================
+   SWITCH TEMA
+   ========================================================== */
+
+.theme-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.theme-switch .icon {
+    font-size: 1.1rem;
+}
+
+.switch-track {
+    width: 44px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-full);
+    position: relative;
+    transition: background var(--transition);
+}
+
+.switch-track::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    transition: transform var(--transition);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+#themeToggle {
+    display: none;
+}
+
+#themeToggle:checked + .switch-track {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+#themeToggle:checked + .switch-track::after {
+    transform: translateX(20px);
+}
+
+/* ==========================================================
+   SWITCH LINGUA
+   ========================================================== */
+
+.lang-switch {
+    display: flex;
+    gap: 0.25rem;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+}
+
+.lang-btn {
+    padding: 0.25rem 0.6rem;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.lang-btn.active, .lang-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+}
+
+/* ==========================================================
+   CONTAINER PRINCIPALE
+   ========================================================== */
+
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+/* ==========================================================
+   BARRA DI RICERCA
+   ========================================================== */
+
+.search-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.search-wrapper, .search-wrapper-train {
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 2.8rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all var(--transition);
+    font-family: var(--font-main);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.search-icon {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* Dropdown autocompletamento */
+.dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 50;
+    display: none;
+}
+
+.dropdown.show {
+    display: block;
+    animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-item {
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: background var(--transition);
+    border-bottom: 1px solid var(--border-light);
+    font-size: 0.9rem;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background: var(--bg-tertiary);
+}
+
+.dropdown-item .station-code, .dropdown-item .train-desc {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.dropdown-item.no-result, .dropdown-item.error {
+    color: var(--text-muted);
+    cursor: default;
+    justify-content: center;
+}
+
+/* ==========================================================
+   CARD GENERICA
+   ========================================================== */
+
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+    transition: box-shadow var(--transition), background var(--transition);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.card-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.card-header h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+/* ==========================================================
+   TABS PARTENZE / ARRIVI
+   ========================================================== */
+
+.tabs {
+    display: flex;
+    gap: 0;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    padding: 3px;
+    margin-bottom: 1rem;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: var(--font-main);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.tab-btn.active {
+    background: var(--bg-card);
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+}
+
+.tab-btn:hover:not(.active) {
+    color: var(--text-primary);
+}
+
+/* ==========================================================
+   TABELLA TRENI
+   ========================================================== */
+
+.train-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.train-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.train-table thead th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+}
+
+.train-table tbody tr {
+    border-bottom: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.train-table tbody tr:hover {
+    background: var(--bg-tertiary);
+}
+
+.train-table td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+}
+
+/* Badge categoria treno */
+.train-badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-right: 0.3rem;
+}
+
+.train-badge.big {
+    font-size: 0.85rem;
+    padding: 0.25rem 0.75rem;
+}
+
+.cat-av { background: var(--cat-av); }
+.cat-ic { background: var(--cat-ic); }
+.cat-reg { background: var(--cat-reg); }
+.cat-other { background: var(--cat-other); }
+
+.train-number {
+    font-weight: 600;
+    font-family: var(--font-mono);
+}
+
+/* Stato ritardo */
+.status-ontime {
+    color: var(--success);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.status-delayed {
+    color: var(--danger);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.status-early {
+    color: var(--info);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.status-cancelled {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: line-through;
+}
+
+/* Binario */
+.platform-cell {
+    text-align: center;
+}
+
+.platform-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+/* Celle speciali */
+.loading-cell, .empty-cell, .error-cell {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* ==========================================================
+   DETTAGLIO TRENO - TIMELINE FERMATE
+   ========================================================== */
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.detail-train-number {
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+}
+
+.detail-route {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.stops-timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.stop-item {
+    display: flex;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    position: relative;
+}
+
+/* Linea verticale della timeline */
+.stop-item:not(.last)::before {
+    content: '';
+    position: absolute;
+    left: -1.25rem;
+    top: 2rem;
+    bottom: -0.75rem;
+    width: 2px;
+    background: var(--border);
+}
+
+.stop-item.stop-done:not(.last)::before {
+    background: var(--success);
+}
+
+/* Dot sulla timeline */
+.stop-dot {
+    position: absolute;
+    left: -1.75rem;
+    top: 0.85rem;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: var(--bg-tertiary);
+    border: 2px solid var(--border);
+    color: var(--text-muted);
+    z-index: 1;
+}
+
+.stop-done .stop-dot {
+    background: var(--success-light);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.stop-cancelled .stop-dot {
+    background: var(--danger-light);
+    border-color: var(--text-muted);
+    color: var(--text-muted);
+}
+
+.stop-info {
+    flex: 1;
+}
+
+.stop-station {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+}
+
+.stop-times {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.time-label {
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.time-real {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.stop-meta {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+    flex-wrap: wrap;
+}
+
+.delay-badge {
+    display: inline-block;
+    background: var(--danger-light);
+    color: var(--danger);
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.ontime-badge {
+    display: inline-block;
+    background: var(--success-light);
+    color: var(--success);
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.platform-badge {
+    display: inline-block;
+    background: var(--info-light);
+    color: var(--info);
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ==========================================================
+   SIDEBAR: STATISTICHE, METEO, RECENTI
+   ========================================================== */
+
+.sidebar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Statistiche */
+.stats-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    line-height: 1.2;
+}
+
+.stats-label {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+.stats-time {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.refresh-btn {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: var(--font-main);
+}
+
+.refresh-btn:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+/* Meteo */
+.weather-data {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.weather-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.weather-icon {
+    font-size: 1.5rem;
+}
+
+.weather-temp {
+    font-weight: 700;
+    color: var(--accent);
+    margin-left: auto;
+}
+
+.weather-na {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Stazioni recenti */
+.recent-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.recent-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: var(--font-main);
+}
+
+.recent-btn:hover {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.recent-icon {
+    font-size: 0.85rem;
+}
+
+.empty-recent {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.clear-history-btn {
+    padding: 0.3rem 0.7rem;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: color var(--transition);
+    font-family: var(--font-main);
+}
+
+.clear-history-btn:hover {
+    color: var(--danger);
+}
+
+/* ==========================================================
+   MAPPA
+   ========================================================== */
+
+.map-container {
+    height: 400px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+/* Marker personalizzati sulla mappa */
+.custom-map-marker {
+    background: transparent;
+    border: none;
+}
+
+.marker-pin {
+    width: 28px;
+    height: 28px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.marker-pin span {
+    transform: rotate(45deg);
+    font-size: 0.7rem;
+    color: white;
+}
+
+.map-popup {
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.map-popup .delay {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.map-popup .ontime {
+    color: var(--success);
+    font-weight: 600;
+}
+
+/* ==========================================================
+   SEZIONI NASCOSTE (mostrate via JS)
+   ========================================================== */
+
+.hidden-section {
+    display: none;
+}
+
+.hidden-section.visible {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================
+   LOADING SPINNER
+   ========================================================== */
+
+.loading {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+}
+
+.loading::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+.footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border-light);
+    margin-top: 2rem;
+}
+
+.footer p {
+    margin-bottom: 0.25rem;
+}
+
+/* ==========================================================
+   RESPONSIVE - TABLET
+   ========================================================== */
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .search-section {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .train-table {
+        font-size: 0.8rem;
+    }
+
+    .train-table thead th, .train-table td {
+        padding: 0.5rem 0.6rem;
+    }
+
+    .dest-cell {
+        max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .detail-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .map-container {
+        height: 300px;
+    }
+}
+
+/* ==========================================================
+   RESPONSIVE - MOBILE
+   ========================================================== */
+
+@media (max-width: 480px) {
+    .main-container {
+        padding: 1rem;
+    }
+
+    .logo-text h1 {
+        font-size: 1.2rem;
+    }
+
+    .stats-number {
+        font-size: 2rem;
+    }
+
+    .train-table thead th, .train-table td {
+        padding: 0.4rem;
+    }
+
+    .map-container {
+        height: 250px;
+    }
+}

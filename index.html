@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BinarioLive - Monitoraggio treni italiani in tempo reale. Partenze, arrivi, ritardi e percorsi.">
+
+    <title>BinarioLive - Monitoraggio Treni in Tempo Reale</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin="">
+
+    <!-- Stile BinarioLive -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon emoji treno -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚆</text></svg>">
+</head>
+<body>
+
+    <!-- ============================================================
+         HEADER
+         ============================================================ -->
+    <header class="header">
+        <div class="header-content">
+
+            <!-- Logo -->
+            <div class="logo-section">
+                <span class="logo-icon">🚆</span>
+                <div class="logo-text">
+                    <h1 data-i18n="appTitle">BinarioLive</h1>
+                    <span class="subtitle" data-i18n="appSubtitle">Monitoraggio Treni in Tempo Reale</span>
+                </div>
+            </div>
+
+            <!-- Controlli: tema + lingua -->
+            <div class="header-controls">
+
+                <!-- Switch Tema Chiaro/Scuro -->
+                <label class="theme-switch" title="Tema Chiaro/Scuro">
+                    <span class="icon">☀️</span>
+                    <input type="checkbox" id="themeToggle">
+                    <div class="switch-track"></div>
+                    <span class="icon">🌙</span>
+                </label>
+
+                <!-- Switch Lingua IT/EN -->
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="it">IT</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         CONTENUTO PRINCIPALE
+         ============================================================ -->
+    <main class="main-container">
+
+        <!-- ========================================
+             BARRA DI RICERCA
+             ======================================== -->
+        <section class="search-section">
+
+            <!-- Ricerca Stazione -->
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text"
+                       id="searchStation"
+                       class="search-input"
+                       data-i18n-placeholder="searchPlaceholder"
+                       placeholder="Cerca stazione..."
+                       autocomplete="off">
+                <div id="stationDropdown" class="dropdown"></div>
+            </div>
+
+            <!-- Ricerca Treno -->
+            <div class="search-wrapper-train">
+                <span class="search-icon">🚆</span>
+                <input type="text"
+                       id="searchTrain"
+                       class="search-input"
+                       data-i18n-placeholder="trainSearchPlaceholder"
+                       placeholder="Cerca numero treno..."
+                       autocomplete="off">
+                <div id="trainDropdown" class="dropdown"></div>
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             STAZIONI RECENTI
+             ======================================== -->
+        <section class="card">
+            <div class="card-header">
+                <h2>
+                    <span>🕐</span>
+                    <span data-i18n="stazioniRecenti">Stazioni Recenti</span>
+                </h2>
+                <button id="clearHistory" class="clear-history-btn" data-i18n="cancellaCronologia">Cancella cronologia</button>
+            </div>
+            <div class="card-body">
+                <div id="recentStations" class="recent-list"></div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             STATISTICHE + METEO (griglia laterale)
+             ======================================== -->
+        <section class="sidebar-grid">
+
+            <!-- Statistiche Treni Circolanti -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>
+                        <span>📊</span>
+                        <span data-i18n="statistiche">Statistiche</span>
+                    </h2>
+                    <button id="refreshStats" class="refresh-btn" data-i18n="aggiornaStatistiche">Aggiorna</button>
+                </div>
+                <div class="card-body">
+                    <div class="stats-number" id="statsValue">--</div>
+                    <div class="stats-label" data-i18n="treniCircolanti">Treni in circolazione</div>
+                    <div class="stats-time">
+                        <span data-i18n="ultimoAggiornamento">Ultimo aggiornamento</span>:
+                        <span id="statsTime">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meteo -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>
+                        <span>🌡️</span>
+                        <span data-i18n="meteo">Meteo</span>
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div id="weatherInfo">
+                        <span class="weather-na" data-i18n="selezionaStazione">Seleziona una stazione per iniziare</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             TABELLONE PARTENZE / ARRIVI
+             ======================================== -->
+        <section id="boardSection" class="card hidden-section">
+            <div class="card-header">
+                <h2 id="boardTitle">
+                    <span>📋</span>
+                    <span data-i18n="selezionaStazione">Seleziona una stazione</span>
+                </h2>
+            </div>
+            <div class="card-body">
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="partenze" data-i18n="tabPartenze">Partenze</button>
+                    <button class="tab-btn" data-tab="arrivi" data-i18n="tabArrivi">Arrivi</button>
+                </div>
+
+                <!-- Tabella -->
+                <div class="train-table-wrapper">
+                    <table class="train-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="colTreno">Treno</th>
+                                <th id="thDestOrigin" data-i18n="colDestinazione">Destinazione</th>
+                                <th id="thOrario" data-i18n="colOrario">Orario</th>
+                                <th data-i18n="colStato">Stato</th>
+                                <th data-i18n="colBinario">Binario</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trainTableBody">
+                            <tr>
+                                <td colspan="5" class="empty-cell" data-i18n="selezionaStazione">
+                                    Seleziona una stazione per iniziare
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================
+             DETTAGLIO TRENO
+             ======================================== -->
+        <section id="detailSection" class="card hidden-section">
+            <div class="card-header">
+                <h2>
+                    <span>🛤️</span>
+                    <span data-i18n="percorsoTreno">Percorso del treno</span>
+                </h2>
+            </div>
+            <div class="card-body">
+                <div id="detailBody">
+                    <div class="empty" data-i18n="cercaTrenoMsg">
+                        Inserisci il numero del treno per cercarlo
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             MAPPA LEAFLET
+             ======================================== -->
+        <section id="mapSection" class="card hidden-section">
+            <div class="card-header">
+                <h2>
+                    <span>🗺️</span>
+                    <span data-i18n="mappa">Mappa Percorso</span>
+                </h2>
+            </div>
+            <div class="card-body">
+                <div id="mapContainer" class="map-container"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+    <footer class="footer">
+        <p data-i18n="footerCredits">Dati forniti da ViaggiaTreno - Trenitalia</p>
+        <p data-i18n="footerDisclaimer">Progetto didattico - Non affiliato con Trenitalia</p>
+    </footer>
+
+    <!-- ============================================================
+         SCRIPTS
+         ============================================================ -->
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+
+    <!-- Moduli BinarioLive -->
+    <script src="js/i18n.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
